@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net9.0-windows</TargetFramework><UseWPF>true</UseWPF><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <PropertyGroup>
+    <AssemblyName>FineReader</AssemblyName>
+    <Product>FineReader</Product>
+    <Title>FineReader</Title>
+    <Description>Чтение PDF со штрафами, штампы и экспорт в Excel</Description>
+    <ApplicationIcon>Assets/FineReader.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets/FineReader.ico" />
+    <Resource Include="Assets/FineReader.png" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../FineReader.Data/FineReader.Data.csproj" /><PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0" /></ItemGroup>
+</Project>
