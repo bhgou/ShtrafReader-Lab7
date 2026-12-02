@@ -37,6 +37,8 @@ public sealed class PdfFineReader : IFineReader
     {
         if (string.IsNullOrWhiteSpace(filePath))
             throw new ArgumentException("Укажите путь к PDF-файлу.", nameof(filePath));
+        if (!Path.GetExtension(filePath).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("Поддерживаются только PDF-файлы.", nameof(filePath));
 
         try
         {
