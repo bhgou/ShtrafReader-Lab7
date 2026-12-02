@@ -83,7 +83,7 @@ public sealed class PdfFineReader : IFineReader
                 foreach (Match match in FinePattern.Matches(text))
                 {
                     var fineNumber = match.Groups["fineNumber"].Value;
-                    var vehicleNumber = match.Groups["plate"].Value.ToUpperInvariant() +
+                    var vehicleNumber = NormalizePlate(match.Groups["plate"].Value) +
                                         match.Groups["region"].Value;
                     fines.Add(new FineRecord(fineNumber, vehicleNumber, page.Number));
                 }
