@@ -35,6 +35,9 @@ public sealed class PdfFineReader : IFineReader
 
     public IReadOnlyList<FineRecord> Read(string filePath)
     {
+        if (string.IsNullOrWhiteSpace(filePath))
+            throw new ArgumentException("Укажите путь к PDF-файлу.", nameof(filePath));
+
         try
         {
             using var file = File.OpenRead(filePath);
