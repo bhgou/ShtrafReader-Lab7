@@ -43,6 +43,8 @@ public sealed class PdfFineReader : IFineReader
         try
         {
             using var file = File.OpenRead(filePath);
+            if (file.Length == 0)
+                throw new InvalidDataException("PDF-файл пуст.");
             using var document = PdfDocument.Open(file);
             var fines = new List<FineRecord>();
 
