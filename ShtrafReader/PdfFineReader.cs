@@ -35,6 +35,7 @@ public sealed class PdfFineReader : IFineReader
 
     public IReadOnlyList<FineRecord> Read(string filePath)
     {
+        // Проверяем путь и тип файла до открытия PDF.
         if (string.IsNullOrWhiteSpace(filePath))
             throw new ArgumentException("Укажите путь к PDF-файлу.", nameof(filePath));
         if (!Path.GetExtension(filePath).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
@@ -80,6 +81,7 @@ public sealed class PdfFineReader : IFineReader
                         NormalizePlate(vehicle.Groups["plate"].Value), page.Number, date, amount, violationDate));
                 }
 
+                // Поддерживаем короткую запись номера штрафа и машины.
                 foreach (Match match in FinePattern.Matches(text))
                 {
                     var fineNumber = match.Groups["fineNumber"].Value;
