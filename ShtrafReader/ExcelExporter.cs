@@ -14,6 +14,9 @@ public static class ExcelExporter
     {
 	if (string.IsNullOrWhiteSpace(path))
         throw new ArgumentException("Укажите путь к Excel-файлу.", nameof(path));
+	
+	if (entries == null)
+        throw new ArgumentNullException(nameof(entries), "Не передан список штрафов.");
 
         if (entries.Count == 0) throw new ArgumentException("Нет штрафов для выгрузки.");
         
