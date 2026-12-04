@@ -62,7 +62,10 @@ public static class ExcelExporter
                     headers.Select((h, i) => TextCell($"{(char)('A' + i)}1", h, 1))));
                 for (var i = 0; i < entries.Count; i++)
                 {
+			decimal total = 0;
+
                     var e = entries[i]; var n = i + 2;
+			total += e.Amount ?? 0;
                     data.Add(new XElement(S + "row", new XAttribute("r", n),
                         NumberCell($"A{n}", i + 1), TextCell($"B{n}", e.FineNumber), TextCell($"C{n}", e.VehicleNumber), TextCell($"D{n}", e.Owner),
                         e.Date is { } date ? NumberCell($"E{n}", (decimal)date.ToOADate(), 2) : TextCell($"E{n}", ""),
@@ -72,7 +75,7 @@ public static class ExcelExporter
                 data.Add(new XElement(S + "row", new XAttribute("r", totalRow), TextCell($"E{totalRow}", "Итого"),
                     new XElement(S + "c", new XAttribute("r", $"F{totalRow}"), new XAttribute("s", 3),
                         new XElement(S + "f", $"SUM(F2:F{entries.Count + 1})"),
-                        new XElement(S + "v", entries.Sum(x => x.Amount ?? 0).ToString(CultureInfo.InvariantCulture)))));
+                        new XElement(S + "v", total.ToString(CultureInfo.InvariantCulture)))));
                 double[] widths = [7, 28, 15, 38, 24, 19, 28, 12, 15];
                 Write(archive, "xl/worksheets/sheet1.xml", new XElement(S + "worksheet",
                     new XElement(S + "sheetViews", new XElement(S + "sheetView", new XAttribute("workbookViewId", 0),
