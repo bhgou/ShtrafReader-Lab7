@@ -17,6 +17,9 @@ public static class ExcelExporter
 	
 	if (entries == null)
         throw new ArgumentNullException(nameof(entries), "Не передан список штрафов.");
+	
+	if (!Path.GetExtension(path).Equals(".xlsx", StringComparison.OrdinalIgnoreCase))
+        throw new ArgumentException("Укажите файл с расширением .xlsx.", nameof(path));
 
         if (entries.Count == 0) throw new ArgumentException("Нет штрафов для выгрузки.");
         
