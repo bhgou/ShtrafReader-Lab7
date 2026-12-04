@@ -60,12 +60,11 @@ public static class ExcelExporter
                 var data = new XElement(S + "sheetData");
                 data.Add(new XElement(S + "row", new XAttribute("r", 1), new XAttribute("ht", 28), new XAttribute("customHeight", 1),
                     headers.Select((h, i) => TextCell($"{(char)('A' + i)}1", h, 1))));
+                decimal total = 0;
                 for (var i = 0; i < entries.Count; i++)
                 {
-			decimal total = 0;
-
                     var e = entries[i]; var n = i + 2;
-			total += e.Amount ?? 0;
+                    total += e.Amount ?? 0;
                     data.Add(new XElement(S + "row", new XAttribute("r", n),
                         NumberCell($"A{n}", i + 1), TextCell($"B{n}", e.FineNumber), TextCell($"C{n}", e.VehicleNumber), TextCell($"D{n}", e.Owner),
                         e.Date is { } date ? NumberCell($"E{n}", (decimal)date.ToOADate(), 2) : TextCell($"E{n}", ""),
