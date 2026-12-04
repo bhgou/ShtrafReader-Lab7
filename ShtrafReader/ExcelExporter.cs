@@ -12,8 +12,11 @@ public static class ExcelExporter
     private static readonly XNamespace P = "http://schemas.openxmlformats.org/package/2006/relationships";
     public static void Export(string path, IReadOnlyList<FineEntry> entries)
     {
+	if (string.IsNullOrWhiteSpace(path))
+        throw new ArgumentException("Укажите путь к Excel-файлу.", nameof(path));
+
         if (entries.Count == 0) throw new ArgumentException("Нет штрафов для выгрузки.");
-        // Записываем рядом во временный файл: не повреждаем существующую книгу при ошибке.
+        
         var temporary = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, $".{Guid.NewGuid():N}.xlsx");
         try
         {
